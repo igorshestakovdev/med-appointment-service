@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/001-schema.sql
+  - include:
+      file: db/changelog/002-postgres-constraints.sql
+  - include:
+      file: db/changelog/003-seed-demo-data.sql

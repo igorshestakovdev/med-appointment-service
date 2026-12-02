@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    username: ${SPRING_DATASOURCE_USERNAME:appointments}
+    password: ${SPRING_DATASOURCE_PASSWORD:appointments}
+  liquibase:
+    contexts: ${LIQUIBASE_CONTEXTS:schema,demo}
+
+app:
+  security:
+    user-username: ${APP_USER_USERNAME:patient-demo}
+    user-password: ${APP_USER_PASSWORD:patient-demo-pass}
+    admin-username: ${APP_ADMIN_USERNAME:admin-demo}
+    admin-password: ${APP_ADMIN_PASSWORD:admin-demo-pass}

@@ -1,0 +1,72 @@
+spring:
+  application:
+    name: med-appointments-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/appointments}
+    username: ${SPRING_DATASOURCE_USERNAME:}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:20}
+  jooq:
+    sql-dialect: POSTGRES
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    contexts: ${LIQUIBASE_CONTEXTS:schema}
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:false}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS:false}
+          connectiontimeout: ${MAIL_SMTP_CONNECTION_TIMEOUT:5000}
+          timeout: ${MAIL_SMTP_READ_TIMEOUT:5000}
+          writetimeout: ${MAIL_SMTP_WRITE_TIMEOUT:5000}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+
+app:
+  security:
+    user-username: ${APP_USER_USERNAME:}
+    user-password: ${APP_USER_PASSWORD:}
+    admin-username: ${APP_ADMIN_USERNAME:}
+    admin-password: ${APP_ADMIN_PASSWORD:}
+  booking:
+    max-contention-retries: ${BOOKING_MAX_RETRIES:5}
+    retry-backoff-ms: ${BOOKING_RETRY_BACKOFF_MS:15}
+  delivery:
+    enabled: ${DELIVERY_ENABLED:true}
+    poll-interval-ms: ${DELIVERY_POLL_INTERVAL_MS:500}
+    batch-size: ${DELIVERY_BATCH_SIZE:20}
+    worker-threads: ${DELIVERY_WORKER_THREADS:4}
+    lease-duration: ${DELIVERY_LEASE_DURATION:30s}
+    max-attempts: ${DELIVERY_MAX_ATTEMPTS:5}
+    initial-backoff: ${DELIVERY_INITIAL_BACKOFF:2s}
+    max-backoff: ${DELIVERY_MAX_BACKOFF:60s}
+  integration:
+    calendar-base-url: ${CALENDAR_BASE_URL:http://localhost:8081}
+    room-base-url: ${ROOM_BASE_URL:http://localhost:8082}
+    connect-timeout: ${INTEGRATION_CONNECT_TIMEOUT:2s}
+    read-timeout: ${INTEGRATION_READ_TIMEOUT:5s}
+    email-from: ${EMAIL_FROM:appointments@uphill.pt}
+    clinic-zone-id: ${CLINIC_ZONE_ID:Europe/Lisbon}

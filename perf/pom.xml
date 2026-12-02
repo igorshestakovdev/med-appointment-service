@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.uphill.appointments</groupId>
+        <artifactId>med-appointments-service</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>perf</artifactId>
+    <name>med-appointments-perf</name>
+    <description>Gatling load tests for med-appointments-service</description>
+
+    <properties>
+        <gatling.version>3.13.5</gatling.version>
+        <gatling-maven-plugin.version>4.14.0</gatling-maven-plugin.version>
+        <baseUrl>http://localhost:8080</baseUrl>
+        <userUsername>patient-demo</userUsername>
+        <userPassword>patient-demo-pass</userPassword>
+        <adminUsername>admin-demo</adminUsername>
+        <adminPassword>admin-demo-pass</adminPassword>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.gatling.highcharts</groupId>
+            <artifactId>gatling-charts-highcharts</artifactId>
+            <version>${gatling.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>io.gatling</groupId>
+                <artifactId>gatling-maven-plugin</artifactId>
+                <version>${gatling-maven-plugin.version}</version>
+                <configuration>
+                    <runMultipleSimulations>true</runMultipleSimulations>
+                    <jvmArgs>
+                        <jvmArg>-DbaseUrl=${baseUrl}</jvmArg>
+                        <jvmArg>-DuserUsername=${userUsername}</jvmArg>
+                        <jvmArg>-DuserPassword=${userPassword}</jvmArg>
+                        <jvmArg>-DadminUsername=${adminUsername}</jvmArg>
+                        <jvmArg>-DadminPassword=${adminPassword}</jvmArg>
+                    </jvmArgs>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
